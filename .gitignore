@@ -147,3 +147,7 @@ dist-ssr
 *.sln
 *.sw?
 *.local
+
+# AI generation
+.claude/
+*.ai

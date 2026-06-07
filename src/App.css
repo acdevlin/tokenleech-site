@@ -8,3 +8,55 @@ main {
   padding: 0 16px;
   box-sizing: border-box;
 }
+
+/* Fades in/out text when header changes*/
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.App-title {
+    /* container for the animated title text */
+    margin: 0;
+    text-align: center;
+    padding-top: 0.3em;
+}
+
+.App-title-label {
+    display: block;
+    margin: 0 0 0.5em 0;
+    font-weight: inherit;
+}
+
+.App-title-animated {
+    display: block;
+    position: relative;
+    min-height: 1.4em;
+}
+
+.App-title-text {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    display: inline-block;
+    will-change: opacity;
+    white-space: nowrap;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.App-title-text.enter {
+    animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+.App-title-text.exit {
+    animation: fadeOut 0.5s ease-in-out forwards;
+}

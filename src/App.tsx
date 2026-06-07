@@ -17,11 +17,20 @@ function App() {
   ]
 
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [currentMessage, setCurrentMessage] = useState(headerMessages[currentIndex])
+  const [currentMessage, setCurrentMessage] = useState(headerMessages[0])
+  const [prevMessage, setPrevMessage] = useState<typeof headerMessages[0] | null>(null)
 
   useEffect(() => {
-      setCurrentMessage(headerMessages[currentIndex])
-    }, [currentIndex]);
+    const newMessage = headerMessages[currentIndex]
+    setPrevMessage(currentMessage)
+    setCurrentMessage(newMessage)
+
+    const cleanup = setTimeout(() => {
+      setPrevMessage(null)
+    }, 500)
+
+    return () => clearTimeout(cleanup)
+  }, [currentIndex])
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -35,14 +44,22 @@ function App() {
     <>
       <div className="App">
         <header className="App-header">
-          <h1>
-          Your AI Agents Are: {currentMessage.text}
+          <h1 className="App-title">
+            <p className="App-title-label">Your AI Agents Are: </p>
+            <p className="App-title-animated">
+              {prevMessage && (
+                <span key={`prev-${prevMessage.id}`} className="App-title-text exit">{prevMessage.text}</span>
+              )}
+              {currentMessage && (
+                <span key={`cur-${currentMessage.id}`} className="App-title-text enter">{currentMessage.text}</span>
+              )}
+            </p>
           </h1>
         </header>
 
-        <main className="App-main">        
+        <main className="App-main">
           <h2>
-          We are TokenLeech. We can show you why.
+            We are TokenLeech. We can show you why.
           </h2>
         </main>
 
